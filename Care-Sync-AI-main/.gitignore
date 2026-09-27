@@ -1,0 +1,105 @@
+# ============================================================
+# CARESYNC AI - GITIGNORE
+# ============================================================
+
+# ============================================================
+# SECRETS / ENVIRONMENT
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+**/.env
+**/.env.*
+!**/.env.example
+
+# ============================================================
+# ASP.NET / .NET
+# ============================================================
+
+CareSync.BusinessAPI/bin/
+CareSync.BusinessAPI/obj/
+CareSync.BusinessAPI/appsettings.json
+CareSync.BusinessAPI/appsettings.Development.json
+CareSync.BusinessAPI/appsettings.Local.json
+CareSync.BusinessAPI/appsettings.*.local.json
+
+# ============================================================
+# SPRING BOOT
+# ============================================================
+
+healthcare-backend/target/
+healthcare-backend/.classpath
+healthcare-backend/.project
+healthcare-backend/.settings/
+healthcare-backend/.idea/
+healthcare-backend/*.iml
+
+healthcare-backend/src/main/resources/application.properties
+healthcare-backend/src/main/resources/application-local.properties
+healthcare-backend/src/main/resources/application-local.yml
+
+# ============================================================
+# NEXT.JS / FRONTEND
+# ============================================================
+
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/build/
+
+frontend/.env
+frontend/.env.local
+frontend/.env.development
+frontend/.env.production
+frontend/.env.*.local
+
+# ============================================================
+# FASTAPI / PYTHON
+# ============================================================
+
+CareSync.AI/.venv/
+CareSync.AI/venv/
+CareSync.AI/env/
+CareSync.AI/.env
+
+CareSync.AI/app/chroma_db/
+CareSync.AI/app/uploads/
+CareSync.AI/app/temp_uploads/
+
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ============================================================
+# BACKUP
+# ============================================================
+
+frontend-ai-backup/
+
+# ============================================================
+# IDE
+# ============================================================
+
+.vscode/
+.idea/
+*.iml
+
+# ============================================================
+# OS
+# ============================================================
+
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# LOGS / TEMPORARY
+# ============================================================
+
+*.log
+*.tmp
+*.temp
