@@ -6,6 +6,8 @@ import { AuthProvider } from '@/context/AuthContext';
 
 import '../styles/tailwind.css';
 
+export const dynamic = 'force-dynamic';
+
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
