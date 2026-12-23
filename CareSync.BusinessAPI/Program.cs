@@ -67,6 +67,7 @@ builder.Services
 .AddControllers()
 .AddNewtonsoftJson();
 
+
 // CORS
 builder.Services.AddCors(options =>
 {
@@ -74,13 +75,15 @@ builder.Services.AddCors(options =>
     {
         policy
         .WithOrigins(
-            "http://localhost:4028"
+            "http://localhost:4028",
+            "https://care-sync-ai-xblb.vercel.app"
         )
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials();
     });
 });
+
 // JWT
 builder.Services
 .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
