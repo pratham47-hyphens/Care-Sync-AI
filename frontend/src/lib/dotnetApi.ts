@@ -2,7 +2,8 @@ import axios from 'axios';
 import { logout } from '@/utils/auth';
 
 const dotnetApi = axios.create({
-  baseURL: 'http://localhost:5036/api',
+   baseURL: process.env.NEXT_PUBLIC_DOTNET_API_URL || 'http://localhost:5036/api',
+
   headers: {
     'Content-Type': 'application/json',
   },
