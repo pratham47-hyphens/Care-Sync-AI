@@ -71,16 +71,17 @@ builder.Services
 // CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("ReactPolicy", policy =>
+    options.AddPolicy("AllowFrontend", policy =>
     {
-        policy
-        .WithOrigins(
-            "http://localhost:4028",
-            "https://care-sync-ai-xblb.vercel.app"
-        )
-        .AllowAnyHeader()
-        .AllowAnyMethod()
-        .AllowCredentials();
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "http://localhost:4028",
+                "https://care-sync-ai-xblb.vercel.app",
+                "https://care-sync-ai-xblb-mdnwull0v-swain47.vercel.app"
+              )
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
     });
 });
 
