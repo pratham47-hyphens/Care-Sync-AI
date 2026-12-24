@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
+import org.springframework.http.HttpMethod;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -38,20 +40,20 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
-                		.requestMatchers(
-                		        "/v3/api-docs/**",
-                		        "/swagger-ui/**",
-                		        "/swagger-ui.html"
-                		).permitAll()
-                	    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                    .requestMatchers(
+                        "/v3/api-docs/**",
+                        "/swagger-ui/**",
+                        "/swagger-ui.html"
+                    ).permitAll()
+                    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers("/api/test/admin").hasRole("ADMIN")
+                    .requestMatchers("/api/test/doctor").hasRole("DOCTOR")
+                    .requestMatchers("/api/test/patient").hasRole("PATIENT")
+                    .requestMatchers("/api/test/user").authenticated()
+                    .anyRequest().authenticated()
+                )
 
-                	    .requestMatchers("/api/test/admin").hasRole("ADMIN")
-                	    .requestMatchers("/api/test/doctor").hasRole("DOCTOR")
-                	    .requestMatchers("/api/test/patient").hasRole("PATIENT")
-                	    .requestMatchers("/api/test/user").authenticated()
-
-                	    .anyRequest().authenticated()
-                	)
 
                 .addFilterBefore(
                         jwtAuthenticationFilter,
@@ -73,29 +75,26 @@ public class SecurityConfig {
 
         return new BCryptPasswordEncoder();
     }
-    
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+            
+        @Bean
+        public CorsConfigurationSource corsConfigurationSource() {
+            CorsConfiguration configuration = new CorsConfiguration();
+            configuration.setAllowedOriginPatterns(List.of(
+                "http://localhost:4028",
+                "http://localhost:3000",
+                "http://127.0.0.1:*",
+                "https://care-sync-ai-xblb.vercel.app",
+                "https://*.vercel.app"
+            ));
+            configuration.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+            configuration.setAllowedHeaders(List.of("*"));
+            configuration.setAllowCredentials(true);
+        
+            UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+            source.registerCorsConfiguration("/**", configuration);
+            return source;
+        }
 
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:4028"));
-
-        configuration.setAllowedMethods(
-                List.of("GET","POST","PUT","DELETE","OPTIONS"));
-
-        configuration.setAllowedHeaders(
-                List.of("*"));
-
-        configuration.setAllowCredentials(true);
-
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
-
-        source.registerCorsConfiguration("/**", configuration);
-
-        return source;
-    }
 
 }
