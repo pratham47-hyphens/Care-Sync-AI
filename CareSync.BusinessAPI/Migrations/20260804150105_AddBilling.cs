@@ -15,8 +15,8 @@ namespace CareSync.BusinessAPI.Migrations
                 name: "Billings",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    AppointmentId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "utf8mb4_bin"),
+                    AppointmentId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "utf8mb4_bin"),
                     InvoiceNumber = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ConsultationFee = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
