@@ -25,6 +25,15 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<Billing> Billings => Set<Billing>();
 
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        base.ConfigureConventions(configurationBuilder);
+
+        configurationBuilder.Properties<Guid>()
+            .HaveColumnType("char(36)")
+            .HaveAnnotation("Relational:Collation", "utf8mb4_bin");
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -125,39 +134,34 @@ public class ApplicationDbContext : DbContext
         var dermatologyId = Guid.Parse("44444444-4444-4444-4444-444444444444");
 
         modelBuilder.Entity<Department>().HasData(
-
-        new Department
-        {
-            Id = cardiologyId,
-            Name = "Cardiology",
-            Description = "Heart Department",
-            CreatedAt = DateTime.UtcNow
-        },
-
-        new Department
-        {
-            Id = neurologyId,
-            Name = "Neurology",
-            Description = "Brain Department",
-            CreatedAt = DateTime.UtcNow
-        },
-
-        new Department
-        {
-            Id = orthopedicsId,
-            Name = "Orthopedics",
-            Description = "Bone Department",
-            CreatedAt = DateTime.UtcNow
-        },
-
-        new Department
-        {
-            Id = dermatologyId,
-            Name = "Dermatology",
-            Description = "Skin Department",
-            CreatedAt = DateTime.UtcNow
-        }
-
+            new Department
+            {
+                Id = cardiologyId,
+                Name = "Cardiology",
+                Description = "Heart Department",
+                CreatedAt = DateTime.UtcNow
+            },
+            new Department
+            {
+                Id = neurologyId,
+                Name = "Neurology",
+                Description = "Brain Department",
+                CreatedAt = DateTime.UtcNow
+            },
+            new Department
+            {
+                Id = orthopedicsId,
+                Name = "Orthopedics",
+                Description = "Bone Department",
+                CreatedAt = DateTime.UtcNow
+            },
+            new Department
+            {
+                Id = dermatologyId,
+                Name = "Dermatology",
+                Description = "Skin Department",
+                CreatedAt = DateTime.UtcNow
+            }
         );
     }
 }
