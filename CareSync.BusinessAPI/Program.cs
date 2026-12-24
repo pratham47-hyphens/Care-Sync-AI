@@ -69,21 +69,26 @@ builder.Services
 
 
 // CORS
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins(
-                "http://localhost:3000",
-                "http://localhost:4028",
-                "https://care-sync-ai-xblb.vercel.app",
-                "https://care-sync-ai-xblb-mdnwull0v-swain47.vercel.app"
-              )
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
+        policy.SetIsOriginAllowed(origin =>
+        {
+            if (string.IsNullOrEmpty(origin)) return false;
+            var uri = new Uri(origin);
+            return uri.Host == "localhost"
+                || uri.Host == "127.0.0.1"
+                || uri.Host == "care-sync-ai-xblb.vercel.app"
+                || uri.Host.EndsWith(".vercel.app");
+        })
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials();
     });
 });
+
 
 // JWT
 builder.Services
@@ -141,7 +146,7 @@ app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseHttpsRedirection();
 
-app.UseCors("ReactPolicy");
+app.UseCors("AllowFrontend");
 
 app.UseAuthentication();
 
