@@ -155,6 +155,11 @@ export const saveUserInfo = (
       PATIENT_ID_KEY
     );
   }
+
+  // Notify Topbar, AuthProvider and other auth-aware components immediately.
+  window.dispatchEvent(
+    new Event('auth-change')
+  );
 };
 
 /* ============================================================
@@ -190,6 +195,11 @@ export const getStoredUser = ():
       ROLE_KEY
     );
 
+  const patientId =
+    localStorage.getItem(
+      PATIENT_ID_KEY
+    );
+
   /*
    * If there is no authentication information,
    * there is no logged-in user.
@@ -209,6 +219,7 @@ export const getStoredUser = ():
     firstName: firstName ?? '',
     lastName: lastName ?? '',
     role: role ?? '',
+    patientId: patientId ?? null,
   };
 };
 
@@ -362,8 +373,8 @@ export const logout = () => {
   );
 
   localStorage.removeItem(
-  PATIENT_ID_KEY
-);
+    PATIENT_ID_KEY
+  );
 
   /*
    * ----------------------------------------------------------
