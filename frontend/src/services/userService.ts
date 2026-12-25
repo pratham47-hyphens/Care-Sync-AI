@@ -16,6 +16,8 @@ export interface UserProfile {
   role: string;
 
   patientId: string | null;
+
+  doctorId?: string | null;
 }
 
 const userService = {
