@@ -187,5 +187,122 @@ export default function DoctorWeekCalendar({
     );
   }
 
-  return (
-    <div className="bg-card
+    return (
+    <div className="bg-card rounded-xl border border-border shadow-card">
+      <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-2">
+        <div>
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <CalendarDays className="h-4 w-4 text-primary" />
+            Weekly Schedule
+          </h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {formatWeekRange(weekDates)}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setWeekOffset((prev) => prev - 1)}
+            className="p-1.5 rounded-lg border border-border hover:bg-muted transition-colors"
+            aria-label="Previous week"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setWeekOffset(0)}
+            className="px-2.5 py-1 text-xs font-medium rounded-lg border border-border hover:bg-muted transition-colors"
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            onClick={() => setWeekOffset((prev) => prev + 1)}
+            className="p-1.5 rounded-lg border border-border hover:bg-muted transition-colors"
+            aria-label="Next week"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="p-4">
+        <div className="grid grid-cols-7 gap-1.5">
+          {weeklySummary.map((day) => {
+            const isToday = day.dateString === today;
+            return (
+              <button
+                key={day.dateString}
+                type="button"
+                onClick={() =>
+                  toast.info(
+                    `${day.dayName}, ${formatDisplayDate(day.date)}: ${day.total} appointment${day.total === 1 ? '' : 's'}`
+                  )
+                }
+                className={`p-2 rounded-xl border text-center transition-colors ${
+                  isToday
+                    ? 'border-primary bg-primary/10'
+                    : 'border-border hover:bg-muted/60'
+                }`}
+              >
+                <div className="text-[11px] font-medium text-muted-foreground">
+                  {day.dayName}
+                </div>
+                <div
+                  className={`text-sm font-semibold mt-0.5 ${
+                    isToday ? 'text-primary' : 'text-foreground'
+                  }`}
+                >
+                  {day.date.getDate()}
+                </div>
+                <div className="mt-2 space-y-1">
+                  <div className="text-xs font-semibold text-foreground">
+                    {day.total}
+                  </div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {day.total === 1 ? 'appt' : 'appts'}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 mt-4">
+          <div className="p-3 rounded-xl border border-border bg-muted/30">
+            <div className="text-xs text-muted-foreground">Total</div>
+            <div className="text-lg font-semibold text-foreground mt-0.5">
+              {totalAppointments}
+            </div>
+          </div>
+          <div className="p-3 rounded-xl border border-border bg-muted/30">
+            <div className="text-xs text-muted-foreground flex items-center gap-1">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Completed
+            </div>
+            <div className="text-lg font-semibold text-foreground mt-0.5">
+              {completedAppointments}
+            </div>
+          </div>
+          <div className="p-3 rounded-xl border border-border bg-muted/30">
+            <div className="text-xs text-muted-foreground flex items-center gap-1">
+              <Clock className="h-3.5 w-3.5 text-blue-500" />
+              Upcoming
+            </div>
+            <div className="text-lg font-semibold text-foreground mt-0.5">
+              {upcomingAppointments}
+            </div>
+          </div>
+          <div className="p-3 rounded-xl border border-border bg-muted/30">
+            <div className="text-xs text-muted-foreground">Cancelled</div>
+            <div className="text-lg font-semibold text-foreground mt-0.5">
+              {cancelledAppointments}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
