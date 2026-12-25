@@ -70,6 +70,9 @@ public class User extends BaseEntity {
     
     @Column(name = "business_patient_id")
     private String businessPatientId;
+   
+    @Column(name = "business_doctor_id")
+    private String businessDoctorId;
     
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private PasswordResetToken passwordResetToken;
